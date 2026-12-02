@@ -1,16 +1,20 @@
 # Maple demo
 
-Password-protected prototype hosted on GitHub Pages.
+Public prototype hosted on GitHub Pages (no password).
 
-- `src/maple.html` — the real site (plain source, **git-ignored**, never published)
-- `index.html` — encrypted version that gets published; the browser decrypts it after the password is entered
-- `gate_template.html` — the password screen
-- `encrypt.py` — rebuilds `index.html` from the source
+- `src/maple.html` — the source you edit (git-ignored)
+- `index.html` — the published copy of `src/maple.html`
+- `v2/index.html` — same page at `/v2/`
 
 ## Making changes
 
 1. Edit `src/maple.html` (open it directly in a browser to preview).
-2. Re-encrypt: `python3 encrypt.py` (asks for the password; needs `pip3 install cryptography` once).
-3. Commit and push `index.html`.
+2. Copy it to the published files:
+   `cp src/maple.html index.html && cp src/maple.html v2/index.html`
+3. Commit and push `index.html` and `v2/`.
 
-To change the password, just run `encrypt.py` again with a new one.
+## Turning the password back on
+
+`encrypt.py` and `gate_template.html` are still here. To protect the site again:
+`python3 encrypt.py "your-password"` and
+`python3 encrypt.py "your-password" src/maple.html v2/index.html`, then push.
